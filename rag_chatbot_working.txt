@@ -1,0 +1,91 @@
+Description:-
+
+This project is a PDF Retrieval Chatbot built using Python, Streamlit, LangChain, Hugging Face, and FAISS.
+
+The chatbot reads a PDF document and answers user questions by finding the most relevant information from the PDF.
+ Instead of searching for exact words, it uses semantic search, which understands the meaning of the question.
+
+ How It Works
+Step 1: Read the PDF
+    The chatbot opens the PDF and extracts all the text.
+        PDF
+        ↓
+        Text
+
+Step 2: Split the Text
+The PDF text is divided into small chunks.
+        Large PDF
+        ↓
+        Chunk 1
+
+        Chunk 2
+
+        Chunk 3
+
+        Chunk 4
+        This makes searching faster and more accurate.
+
+Step 3: Create Embeddings
+        Each chunk is converted into a vector (a list of numbers).
+        Text
+        ↓
+        Vector
+        Vectors help the computer understand the meaning of the text.
+
+Step 4: Store in FAISS
+        All vectors are stored in a FAISS vector database.
+
+        Chunks
+        ↓
+        Vectors
+        ↓
+        FAISS Database
+        FAISS helps find similar information very quickly.
+
+Step 5: User Asks a Question
+        Example:
+        What is Machine Learning?
+        The question is also converted into a vector.
+Step 6: Retrieve Relevant Information
+        FAISS compares the question vector with all stored 
+        vectors and retrieves the top 3 most relevant chunks.
+        Question
+        ↓
+        FAISS Search
+        ↓
+        Top 3 Relevant Chunks
+
+Step 7: Display the Answer
+
+        The chatbot displays the retrieved information from the PDF.
+        Question
+        ↓
+        Relevant PDF Content
+        ↓
+        Answer Displayed
+
+Technologies Used
+    Python
+    Streamlit
+    LangChain
+    PyPDFLoader
+    Hugging Face Embeddings
+    FAISS
+
+Workflow
+
+        Start Chatbot
+            ↓
+        Read PDF
+            ↓
+        Split into Chunks
+            ↓
+        Create Embeddings
+            ↓
+        Store in FAISS
+            ↓
+        User Asks Question
+            ↓
+        Retrieve Relevant Chunks
+            ↓
+        Display Answer
